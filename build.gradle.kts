@@ -29,6 +29,26 @@ subprojects {
     }
 }
 
+// The Testcontainers images, pinned in the Dockerfiles under infra/testcontainers that Dependabot keeps current: each
+// `FROM <image> AS <name>` stage reaches every test JVM as system property `s2.<name>.image`.
+val testcontainersImages: Map<String, String> = run {
+    val from = Regex("""^FROM\s+(\S+)\s+AS\s+(\S+)$""", RegexOption.IGNORE_CASE)
+    val stages = fileTree("infra/testcontainers") { include("**/Dockerfile") }.files.sorted().flatMap { dockerfile ->
+        dockerfile.readLines().mapNotNull { from.find(it.trim())?.destructured }
+            .map { (image, name) -> name to image }
+    }
+    val duplicates = stages.groupBy({ it.first }, { it.second }).filterValues { it.size > 1 }.keys
+    check(stages.isNotEmpty()) { "infra/testcontainers holds no `FROM <image> AS <name>` stage" }
+    check(duplicates.isEmpty()) { "infra/testcontainers names stages $duplicates more than once" }
+    stages.toMap()
+}
+
+subprojects {
+    tasks.withType<Test>().configureEach {
+        testcontainersImages.forEach { (name, image) -> systemProperty("s2.$name.image", image) }
+    }
+}
+
 tasks {
     register<com.github.gradle.node.yarn.task.YarnTask>("installYarn") {
         dependsOn("build")

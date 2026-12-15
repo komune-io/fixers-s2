@@ -18,6 +18,9 @@ class ContainersConfig {
     }
 
     companion object {
-        const val POSTGRES_IMAGE: String = "postgres:16-alpine"
+        /** Pinned in infra/testcontainers/Dockerfile; the build passes it to the test JVM. */
+        val POSTGRES_IMAGE: String = checkNotNull(System.getProperty("s2.postgres.image")) {
+            "s2.postgres.image is not set: run the tests through Gradle, which reads it from infra/testcontainers"
+        }
     }
 }

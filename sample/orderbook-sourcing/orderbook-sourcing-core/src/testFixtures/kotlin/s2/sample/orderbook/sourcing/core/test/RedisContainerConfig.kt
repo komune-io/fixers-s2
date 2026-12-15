@@ -10,8 +10,10 @@ class RedisContainerConfig {
 
     companion object {
         private const val REDIS_PORT = 6379
-        private const val REDIS_IMAGE =
-            "redis/redis-stack:7.4.0-v8@sha256:5d5154123426693540ea6c1d9e638eae2bf2024879c839db6fcfdd7717e817c7"
+        /** Pinned in infra/testcontainers/Dockerfile; the build passes it to the test JVM. */
+        private val REDIS_IMAGE: String = checkNotNull(System.getProperty("s2.redis.image")) {
+            "s2.redis.image is not set: run the tests through Gradle, which reads it from infra/testcontainers"
+        }
 
         val redisContainer: GenericContainer<*> =
             GenericContainer(DockerImageName.parse(REDIS_IMAGE))
