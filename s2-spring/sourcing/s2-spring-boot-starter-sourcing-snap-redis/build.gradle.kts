@@ -24,9 +24,10 @@ dependencies {
 
 // The suite runs against every Redis Stack the module supports, whose RediSearch answers differently (sort order,
 // case folding, RESP3 warnings, FT.INFO fields). `test` runs them all: CI runs `test`, not `check`.
+// Each task names the infra/testcontainers stage of its Redis Stack, which the root build passes as `s2.<stage>.image`.
 val redisStacks = mapOf(
-    "test" to "redis/redis-stack:7.4.0-v8@sha256:5d5154123426693540ea6c1d9e638eae2bf2024879c839db6fcfdd7717e817c7",
-    "testRedisStack62" to "redis/redis-stack:6.2.2-v2-edge@sha256:eb0bd59d722b089875c878e88b92bd6de79033242b1e4da8b6e8d789fc284df1",
+    "test" to "redis",
+    "testRedisStack62" to "redis-6.2",
 )
 
 val testRedisStack62 by tasks.registering(Test::class) {
@@ -37,9 +38,11 @@ val testRedisStack62 by tasks.registering(Test::class) {
 tasks.withType<Test>().configureEach {
     // Snapshots are written as UTF-8 whatever the JVM's default charset: a non-UTF-8 default proves it.
     jvmArgs("-Dfile.encoding=US-ASCII")
-    val image = checkNotNull(redisStacks[name]) {
+    val stage = checkNotNull(redisStacks[name]) {
         "Test task '$name' names no Redis Stack: add it to redisStacks (${redisStacks.keys.joinToString()})"
     }
+    // The root build has already set every `s2.<stage>.image`: its subprojects block runs before this script.
+    val image = checkNotNull(systemProperties["s2.$stage.image"]) { "No infra/testcontainers stage $stage" }
     systemProperty("s2.redis.image", image)
     // A failure prints its message and cause: CI logs are the only trace of a timing failure on one Redis Stack.
     testLogging {

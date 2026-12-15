@@ -8,3 +8,17 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  # The Testcontainers images of the test suites, pinned in infra/testcontainers/Dockerfile and passed to the
+  # test JVMs by the root build.
+  - package-ecosystem: "docker"
+    directory: "/infra/testcontainers"
+    schedule:
+      interval: "weekly"
+  # The oldest Redis Stack the snap-redis module supports: patches only, it must stay a 6.2.
+  - package-ecosystem: "docker"
+    directory: "/infra/testcontainers/redis-6.2"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "redis/redis-stack"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

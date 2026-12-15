@@ -14,6 +14,9 @@ class ContainersConfig {
     fun mongodb(): MongoDBContainer = MongoDBContainer(DockerImageName.parse(MONGO_IMAGE))
 
     companion object {
-        const val MONGO_IMAGE: String = "mongo:7.0"
+        /** Pinned in infra/testcontainers/Dockerfile; the build passes it to the test JVM. */
+        val MONGO_IMAGE: String = checkNotNull(System.getProperty("s2.mongo.image")) {
+            "s2.mongo.image is not set: run the tests through Gradle, which reads it from infra/testcontainers"
+        }
     }
 }
