@@ -231,9 +231,6 @@ open class RedisSnapView<MODEL : Any>(
 /** A blank query matches every document. */
 internal fun String?.orWildcard(): String = this?.takeIf { it.isNotBlank() } ?: "*"
 
-/** A search's hits: each document with its key, and the keys of the hits that carried none. */
-internal data class SearchDocuments(val documents: List<Pair<String, String>>, val missing: List<String>)
-
 internal fun SearchReply<String>.documents(): SearchDocuments {
     val (present, absent) = results.partition { it.fields.containsKey("$") }
     return SearchDocuments(

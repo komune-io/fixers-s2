@@ -3,7 +3,6 @@ package s2.spring.sourcing.data.r2dbc
 import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.toList
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
@@ -11,18 +10,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.r2dbc.core.R2dbcEntityTemplate
 import org.springframework.r2dbc.core.DatabaseClient
-import s2.dsl.automate.Evt
-import s2.dsl.automate.model.WithS2Id
 import s2.spring.sourcing.data.r2dbc.config.SpringTestBase
-
-@Serializable
-data class TestEvent(
-    val id: String,
-    val name: String,
-    val timestamp: Long = System.currentTimeMillis()
-) : Evt, WithS2Id<String> {
-    override fun s2Id() = id
-}
 
 class R2dbcEventRepositoryTest @Autowired constructor(
     private val databaseClient: DatabaseClient,

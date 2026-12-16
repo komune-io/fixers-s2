@@ -6,40 +6,13 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import s2.dsl.automate.Evt
-import s2.dsl.automate.S2Command
-import s2.dsl.automate.S2InitCommand
 import s2.dsl.automate.S2Automate
-import s2.dsl.automate.S2Role
 import s2.dsl.automate.S2RoleValue
 import s2.dsl.automate.S2StateValue
 import s2.dsl.automate.S2Transition
 import s2.dsl.automate.S2TransitionValue
-import s2.dsl.automate.S2State
 import s2.dsl.automate.builder.s2
 import s2.dsl.automate.toValue
-
-enum class TicketState(override val position: Int) : S2State {
-    Open(0), Closed(1)
-}
-
-sealed class DoorState(override val position: Int) : S2State {
-    object Shut : DoorState(0)
-    object Ajar : DoorState(1)
-}
-
-object Clerk : S2Role
-
-enum class DeskRole : S2Role {
-    Reception,
-    Manager {
-        override fun toString() = "manager"
-    }
-}
-
-class OpenTicket : S2InitCommand
-data class CloseTicket(override val id: String) : S2Command<String>
-data class TicketClosed(val id: String) : Evt
 
 fun s2TicketAutomate() = s2 {
     name = "Ticket"

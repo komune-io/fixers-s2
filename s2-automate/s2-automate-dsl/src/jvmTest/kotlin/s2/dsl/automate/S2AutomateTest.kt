@@ -51,34 +51,3 @@ class S2AutomateTest {
 
     }
 }
-
-enum class CatalogueDraftState(override val position: Int): S2State {
-    DRAFT(0),
-    SUBMITTED(1),
-    UPDATE_REQUESTED(2),
-    VALIDATED(3),
-    REJECTED(4)
-}
-
-enum class CatalogueDraftRole(val value: String): S2Role {
-    Issuer("Issuer");
-    override fun toString() = value
-}
-
-interface CatalogueDraftCommand: S2InitCommand
-interface CatalogueDraftEvent: S2Event<CatalogueDraftState, String>
-
-interface CatalogueDraftCreateCommand: CatalogueDraftCommand
-interface CatalogueDraftCreatedEvent: S2Event<CatalogueDraftState, String>
-
-interface CatalogueDraftSubmitCommand: CatalogueDraftCommand
-interface CatalogueDraftSubmittedEvent: S2Event<CatalogueDraftState, String>
-
-interface CatalogueDraftRequestUpdateCommand: CatalogueDraftCommand
-interface CatalogueDraftRequestedUpdateEvent: S2Event<CatalogueDraftState, String>
-
-interface CatalogueDraftRejectCommand: CatalogueDraftCommand
-interface CatalogueDraftRejectedEvent: S2Event<CatalogueDraftState, String>
-
-interface CatalogueDraftValidateCommand: CatalogueDraftCommand
-interface CatalogueDraftValidatedEvent: S2Event<CatalogueDraftState, String>

@@ -1,11 +1,9 @@
 package s2.sample.multiautomate.infiniteloop
 
 import org.springframework.context.annotation.Configuration
-import org.springframework.stereotype.Service
 import s2.sample.multiautomate.infiniteloop.entity.InfiniteLoopEntity
 import s2.sample.multiautomate.infiniteloop.entity.InfiniteLoopRepository
 import s2.spring.automate.data.S2SpringDataReactiveConfigurerAdapter
-import s2.spring.automate.executor.S2AutomateExecutorSpring
 
 @Configuration
 class InfiniteLoopS2SpringDataConfigurerAdapter(
@@ -22,6 +20,3 @@ class InfiniteLoopS2SpringDataConfigurerAdapter(
 
     override fun executor(): InfiniteLoopS2Aggregate = infiniteLoopS2Aggregate
 }
-
-@Service
-class InfiniteLoopS2Aggregate : S2AutomateExecutorSpring<InfiniteLoopState, InfiniteLoopId, InfiniteLoopEntity>()

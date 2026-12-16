@@ -1,9 +1,5 @@
 package s2.spring.sourcing.snap.redis
 
-enum class RedisFieldType {
-    TEXT, GEO, NUMERIC, TAG
-}
-
 /** One attribute of a view's index: the JSON [field] it reads, its [type], and the [name] queries use. */
 data class RedisIndexField(
     val field: String,
