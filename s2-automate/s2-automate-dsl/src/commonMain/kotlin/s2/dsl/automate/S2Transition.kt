@@ -5,14 +5,6 @@ import kotlin.js.JsName
 import kotlin.reflect.KClass
 import kotlinx.serialization.Serializable
 
-@JsExport
-@JsName("S2InitTransition")
-open class S2InitTransition(
-    open val to: S2StateValue,
-    open val role: S2Role,
-    open val action: S2TransitionValue,
-)
-
 @Serializable
 @JsExport
 @JsName("S2Transition")
@@ -23,32 +15,6 @@ open class S2Transition(
     open val action: S2TransitionValue,
     open val result: S2TransitionValue?,
 )
-
-// A data class would add copy and componentN to the exported JS surface.
-@Suppress("UseDataClass")
-@JsExport
-@Serializable
-class S2TransitionValue(
-    val name: String,
-)
-
-// A data class would add copy and componentN to the exported JS surface.
-@Suppress("UseDataClass")
-@JsExport
-@Serializable
-class S2RoleValue(
-    val name: String,
-)
-
-// A data class would add copy and componentN to the exported JS surface.
-@Suppress("UseDataClass")
-@JsExport
-@Serializable
-class S2StateValue(
-    val name: String,
-    val position: Int
-)
-
 
 fun KClass<out Msg>.toValue(): S2TransitionValue {
     return S2TransitionValue(

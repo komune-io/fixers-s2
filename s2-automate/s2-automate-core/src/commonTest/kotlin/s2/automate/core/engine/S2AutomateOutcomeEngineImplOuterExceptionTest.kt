@@ -37,12 +37,6 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
-/** Specific exception used in tests to simulate a decide-lambda failure. */
-private class DecideExplodedException(message: String) : Exception(message)
-
-/** Specific exception used in tests to simulate an exec-lambda failure. */
-private class ExecExplodedException(message: String) : Exception(message)
-
 /**
  * Tests that outer exceptions (guard rejections, entity-not-found, decide/exec lambda throws)
  * surface as per-msgId PersistOutcome.Rejected / Indeterminate instead of aborting the

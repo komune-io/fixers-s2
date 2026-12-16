@@ -390,11 +390,6 @@ export declare namespace S2Automate {
         const constructor: abstract new () => S2Automate;
     }
 }
-export declare interface S2InitCommand extends Command {
-    readonly __doNotUseOrImplementIt: {
-        readonly "s2.dsl.automate.S2InitCommand": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
 export declare interface S2Command<ID extends unknown> extends Command, WithId<ID> {
     readonly __doNotUseOrImplementIt: {
         readonly "s2.dsl.automate.S2Command": unique symbol;
@@ -433,20 +428,6 @@ export declare interface S2Event<out STATE extends S2State, ID extends unknown> 
         readonly "s2.dsl.automate.S2Event": unique symbol;
     } & WithId<unknown>["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"];
 }
-export declare class S2EventSuccess<out STATE extends S2State, out COMMAND extends Command, ID extends unknown> implements Event {
-    constructor(id: ID, type: COMMAND, from: STATE, to: STATE);
-    get id(): ID;
-    get type(): COMMAND;
-    get from(): STATE;
-    get to(): STATE;
-    readonly __doNotUseOrImplementIt: Event["__doNotUseOrImplementIt"];
-}
-export declare namespace S2EventSuccess {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new <STATE extends S2State, COMMAND extends Command, ID extends unknown>() => S2EventSuccess<STATE, COMMAND, ID>;
-    }
-}
 export declare class S2EventError<out STATE extends S2State, out COMMAND extends Command, ID extends unknown> implements Event {
     constructor(id: ID, type: COMMAND, from: STATE, to: STATE, error: S2Error);
     get id(): ID;
@@ -462,16 +443,24 @@ export declare namespace S2EventError {
         const constructor: abstract new <STATE extends S2State, COMMAND extends Command, ID extends unknown>() => S2EventError<STATE, COMMAND, ID>;
     }
 }
-export declare interface S2Role {
-    readonly __doNotUseOrImplementIt: {
-        readonly "s2.dsl.automate.S2Role": unique symbol;
-    };
+export declare class S2EventSuccess<out STATE extends S2State, out COMMAND extends Command, ID extends unknown> implements Event {
+    constructor(id: ID, type: COMMAND, from: STATE, to: STATE);
+    get id(): ID;
+    get type(): COMMAND;
+    get from(): STATE;
+    get to(): STATE;
+    readonly __doNotUseOrImplementIt: Event["__doNotUseOrImplementIt"];
 }
-export declare interface S2State {
-    readonly position: number;
+export declare namespace S2EventSuccess {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new <STATE extends S2State, COMMAND extends Command, ID extends unknown>() => S2EventSuccess<STATE, COMMAND, ID>;
+    }
+}
+export declare interface S2InitCommand extends Command {
     readonly __doNotUseOrImplementIt: {
-        readonly "s2.dsl.automate.S2State": unique symbol;
-    };
+        readonly "s2.dsl.automate.S2InitCommand": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class S2InitTransition {
     constructor(to: S2StateValue, role: S2Role, action: S2TransitionValue);
@@ -483,6 +472,38 @@ export declare namespace S2InitTransition {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
         const constructor: abstract new () => S2InitTransition;
+    }
+}
+export declare interface S2Role {
+    readonly __doNotUseOrImplementIt: {
+        readonly "s2.dsl.automate.S2Role": unique symbol;
+    };
+}
+export declare class S2RoleValue {
+    constructor(name: string);
+    get name(): string;
+}
+export declare namespace S2RoleValue {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => S2RoleValue;
+    }
+}
+export declare interface S2State {
+    readonly position: number;
+    readonly __doNotUseOrImplementIt: {
+        readonly "s2.dsl.automate.S2State": unique symbol;
+    };
+}
+export declare class S2StateValue {
+    constructor(name: string, position: number);
+    get name(): string;
+    get position(): number;
+}
+export declare namespace S2StateValue {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => S2StateValue;
     }
 }
 export declare class S2Transition {
@@ -507,27 +528,6 @@ export declare namespace S2TransitionValue {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
         const constructor: abstract new () => S2TransitionValue;
-    }
-}
-export declare class S2RoleValue {
-    constructor(name: string);
-    get name(): string;
-}
-export declare namespace S2RoleValue {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => S2RoleValue;
-    }
-}
-export declare class S2StateValue {
-    constructor(name: string, position: number);
-    get name(): string;
-    get position(): number;
-}
-export declare namespace S2StateValue {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => S2StateValue;
     }
 }
 export declare interface WithId<ID extends unknown> {

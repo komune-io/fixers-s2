@@ -13,21 +13,3 @@ class S2TransitionBuilder {
     var role: S2Role by Delegates.notNull()
     var evt: KClass<out Evt>? = null
 }
-
-class S2NodeTransitionBuilder {
-    var to: S2State? = null
-    var role: S2Role by Delegates.notNull()
-    var evt: KClass<out Evt>? = null
-}
-
-class S2SelfTransitionBuilder {
-    val states = mutableListOf<S2State>()
-    var role: S2Role by Delegates.notNull()
-    var evt: KClass<out Evt>? = null
-}
-
-class S2InitTransitionBuilder {
-    var to: S2State by Delegates.notNull()
-    var role: S2Role by Delegates.notNull()
-    var evt: KClass<out Evt>? = null
-}

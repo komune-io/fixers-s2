@@ -3,12 +3,6 @@ package s2.bdd.auth
 typealias OrganizationId = String
 typealias UserId = String
 
-interface AuthedUserDTO {
-    val id: UserId
-    val memberOf: OrganizationId?
-    val roles: Array<String>
-}
-
 data class AuthedUser(
     override val id: UserId,
     override val memberOf: OrganizationId?,

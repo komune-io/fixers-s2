@@ -1,8 +1,5 @@
 package s2.sample.subautomate.domain
 
-import kotlinx.serialization.Serializable
-import s2.dsl.automate.S2Role
-import s2.dsl.automate.S2State
 import s2.dsl.automate.builder.s2
 import s2.sample.subautomate.domain.orderbook.OrderBookCloseCommand
 import s2.sample.subautomate.domain.orderbook.OrderBookClosedEvent
@@ -12,15 +9,6 @@ import s2.sample.subautomate.domain.orderbook.OrderBookPublishCommand
 import s2.sample.subautomate.domain.orderbook.OrderBookPublishedEvent
 import s2.sample.subautomate.domain.orderbook.OrderBookUpdateCommand
 import s2.sample.subautomate.domain.orderbook.OrderBookUpdatedEvent
-
-object Role: S2Role
-
-@Serializable
-enum class OrderBookState(override var position: Int): S2State {
-    Created(0),
-    Published(1),
-    Closed(2)
-}
 
 fun orderBookAutomate(unique: String) = s2 {
     name = "S2OrderBook-$unique"

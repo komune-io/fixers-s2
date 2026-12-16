@@ -145,22 +145,6 @@ internal class RedisIndex(
     }
 }
 
-internal object SearchCommand {
-    val FT_CREATE = cmd("FT.CREATE")
-    val FT_DROPINDEX = cmd("FT.DROPINDEX")
-    val FT_INFO = cmd("FT.INFO")
-
-    fun cmd(name: String): ProtocolKeyword {
-        val bytes = name.toByteArray(Charsets.US_ASCII)
-        return object : ProtocolKeyword {
-            override fun getBytes() = bytes
-
-            @Deprecated("Deprecated in ProtocolKeyword")
-            override fun name() = name
-        }
-    }
-}
-
 // RESP3 answers `indexing` as 0.0, RESP2 as "0".
 private fun Map<String, Any?>.hasReadStoredDocuments(): Boolean =
     get("indexing")?.run { toString().toDoubleOrNull() } == 0.0

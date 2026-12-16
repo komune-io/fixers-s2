@@ -12,12 +12,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-data class RetryTask<ENTITY, EVENT>(
-    val event: EVENT,
-    val result: CompletableDeferred<Result<Pair<ENTITY, EVENT>>>,
-    val persist: suspend (EVENT) -> Pair<ENTITY, EVENT>,
-)
-
 class RetryTaskChannel(
     private val maxAttempts: Int = 5,
     private val delayMillis: Long = 1000,
