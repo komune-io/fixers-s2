@@ -1,0 +1,37 @@
+name: KOM-032 regen (temporary)
+
+# Temporary: regenerates kotlin-js-store/yarn.lock and ts/ on CI for KOM-032. Dropped before merge.
+on:
+  push:
+    branches:
+      - KOM-032-kotlin-2.5
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    env:
+      FIXERS_PUBLISH_GITHUB_USERNAME: ${{ github.actor }}
+      FIXERS_PUBLISH_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: komune-io/fixers-gradle/.github/actions/jvm@main
+        with:
+          with-gradle-build-scan-publish: false
+      - name: Show resolved Kotlin
+        run: ./gradlew :s2-automate:s2-automate-dsl:dependencies --configuration jvmCompileClasspath --refresh-dependencies | grep -E 'kotlin-stdlib|f2-dsl' | head -5 || true
+      - name: Refresh yarn.lock
+        run: make -f infra/make/libs.mk js-lock-refresh
+      - name: Regenerate ts
+        if: always()
+        run: ./gradlew cleanTsGen tsGen --continue
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: kom032-regen
+          path: |
+            kotlin-js-store/yarn.lock
+            ts/
