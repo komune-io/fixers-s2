@@ -420,6 +420,11 @@
             <pgp value="EF6AD6684034B0CB67A9B5714406B84C1661DCD1"/>
          </artifact>
       </component>
+      <component group="org.postgresql" name="r2dbc-postgresql" version="1.1.4.RELEASE">
+         <artifact name="r2dbc-postgresql-1.1.4.RELEASE.jar">
+            <pgp value="EF6AD6684034B0CB67A9B5714406B84C1661DCD1"/>
+         </artifact>
+      </component>
       <component group="org.reactivestreams" name="reactive-streams" version="1.0.4">
          <artifact name="reactive-streams-1.0.4.jar">
             <pgp value="50A628FFAF58480736B1079FD1031D14464180E0"/>
